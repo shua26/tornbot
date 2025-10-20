@@ -1,0 +1,14 @@
+services:
+  - type: worker
+    name: wlb-giveaway-bot
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python wlb_giveaway_bot_slash_prizes.py"
+    autoDeploy: true
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false   # set this securely in Render dashboard
+      - key: GIVEAWAYS_CHANNEL
+        value: giveaways
+      - key: GUILD_ID
+        value: ""      # optional: set to your server ID for instant slash sync
